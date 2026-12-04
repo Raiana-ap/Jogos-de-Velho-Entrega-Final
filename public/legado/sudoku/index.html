@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sudoku com tabuleiro gerado na hora, três níveis e cronômetro."
+    />
+    <title>Sudoku — Jogos de velho</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Jogos de velho</p>
+          <h1>Sudoku</h1>
+        </div>
+
+        <p class="clock" aria-live="off">
+          <span class="clock-label">Tempo</span>
+          <time id="timer" datetime="PT0S">00:00</time>
+        </p>
+
+        <div class="tools">
+          <div
+            class="levels"
+            role="radiogroup"
+            aria-label="Dificuldade"
+          >
+            <button type="button" class="level is-on" role="radio" aria-checked="true" data-level="facil">
+              Fácil
+            </button>
+            <button type="button" class="level" role="radio" aria-checked="false" data-level="medio">
+              Médio
+            </button>
+            <button type="button" class="level" role="radio" aria-checked="false" data-level="dificil">
+              Difícil
+            </button>
+          </div>
+          <button type="button" id="new-game" class="new-game">Novo Jogo</button>
+        </div>
+      </header>
+
+      <div class="play">
+        <div class="board-wrap">
+          <div id="board" class="board" role="grid" aria-label="Tabuleiro de Sudoku" aria-busy="true"></div>
+        </div>
+        <div class="pad" role="group" aria-label="Números">
+          <button type="button" data-num="1">1</button>
+          <button type="button" data-num="2">2</button>
+          <button type="button" data-num="3">3</button>
+          <button type="button" data-num="4">4</button>
+          <button type="button" data-num="5">5</button>
+          <button type="button" data-num="6">6</button>
+          <button type="button" data-num="7">7</button>
+          <button type="button" data-num="8">8</button>
+          <button type="button" data-num="9">9</button>
+          <button type="button" class="erase" data-num="0">Apagar</button>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status">Montando a grade…</p>
+    </div>
+
+    <noscript class="noscript">Este Sudoku precisa de JavaScript para montar a grade.</noscript>
+  </body>
+</html>

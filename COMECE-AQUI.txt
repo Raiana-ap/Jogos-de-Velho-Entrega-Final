@@ -1,0 +1,49 @@
+Jogos de velho — como abrir no Windows
+=====================================
+
+O que este zip tem
+- Catálogo: Sinuca, Sudoku, Damas, Jogo da Velha, Jogo da Memória e Dominó (em breve)
+- Três contas de exemplo (criadas sozinhas na primeira execução)
+- Banco SQLite (arquivo data/jogos-de-velho.db, gerado ao subir o sistema)
+
+Contas
+- Admin:     raiana@jogosdevelho.com  /  admin123
+- Vó Cida:   cida@exemplo.com         /  cida123
+- Seu Pedro: pedro@exemplo.com        /  pedro123
+
+Passo a passo
+1. Instale o Node.js 20 LTS: https://nodejs.org
+   No instalador, marque "Add to PATH". Feche e abra o PowerShell de novo.
+
+2. Extraia ESTE zip para uma pasta simples, por exemplo:
+   C:\Users\Lenovo\jogos-de-velho
+   (não extraia para dentro de outra pasta zipada)
+
+3. Abra o PowerShell e entre na pasta extraída:
+   cd C:\Users\Lenovo\jogos-de-velho
+
+4. Copie o arquivo de configuração:
+   copy .env.example .env
+
+5. Instale as dependências (demora 1–2 minutos na primeira vez):
+   npm install
+
+   Se der erro no better-sqlite3, instale o Node 20 LTS de novo e rode npm install outra vez.
+
+6. Suba o sistema:
+   npm run dev
+
+7. Quando aparecer "Local: http://localhost:3000", abra esse endereço no Chrome.
+
+8. Na tela Entrar, use cida@exemplo.com / cida123
+   O menu deve mostrar as 6 mesas.
+
+9. Para parar: clique no PowerShell e aperte Ctrl+C.
+
+Se o catálogo vier vazio ou o login da Cida falhar
+- Pare o npm run dev (Ctrl+C)
+- Apague a pasta data (se existir)
+- Rode: npm run db:seed
+- Rode de novo: npm run dev
+
+O GitHub só guarda o código. O teste é sempre em http://localhost:3000

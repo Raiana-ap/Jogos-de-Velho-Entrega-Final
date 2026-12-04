@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Jogos de velho",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "API local do sistema Next.js + SQLite. Faça login primeiro para o Postman guardar o cookie."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Cadastro",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/cadastro",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Outra\",\n  \"email\": \"outra@exemplo.com\",\n  \"senha\": \"123456\",\n  \"data_nascimento\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"raiana@jogosdevelho.com\",\n  \"senha\": \"admin123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Cida",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cida@exemplo.com\",\n  \"senha\": \"cida123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jogos",
+      "item": [
+        {
+          "name": "Listar jogos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/jogos"
+          }
+        },
+        {
+          "name": "Cadastrar jogo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/jogos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Paciência\",\n  \"descricao\": \"Jogo de cartas\",\n  \"regras\": null,\n  \"dificuldade\": \"Fácil\",\n  \"componente\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Avaliar jogo",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/jogos/1/avaliacao",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nota\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Comentar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/jogos/1/comentarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"A mesa ficou bonita!\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Partidas e perfil",
+      "item": [
+        {
+          "name": "Registrar partida",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/partidas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jogo_id\": 4,\n  \"resultado\": \"vitória\",\n  \"jogadas\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Minhas partidas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/partidas"
+          }
+        },
+        {
+          "name": "Meu perfil",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/perfil"
+          }
+        }
+      ]
+    }
+  ]
+}

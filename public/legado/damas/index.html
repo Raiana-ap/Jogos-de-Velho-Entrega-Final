@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Damas para dois jogadores no mesmo computador, com captura obrigatória e damas coroadas."
+    />
+    <title>Damas — Jogos de velho</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Jogos de velho</p>
+          <h1>Damas</h1>
+        </div>
+
+        <p id="turn" class="turn" role="status">Vez do Jogador 1</p>
+
+        <button type="button" id="restart" class="restart">Reiniciar Jogo</button>
+      </header>
+
+      <div class="play">
+        <aside class="seat seat-1 is-turn" id="seat-1">
+          <span class="chip chip-light" aria-hidden="true"></span>
+          <div>
+            <p class="seat-name">Jogador 1</p>
+            <p class="seat-side">Brancas</p>
+          </div>
+          <strong id="count-1">12</strong>
+        </aside>
+
+        <div class="table">
+          <canvas id="board" width="640" height="640" tabindex="0" aria-label="Tabuleiro de damas 8 por 8">
+            Seu navegador não desenha o tabuleiro.
+          </canvas>
+        </div>
+
+        <aside class="seat seat-2" id="seat-2">
+          <span class="chip chip-dark" aria-hidden="true"></span>
+          <div>
+            <p class="seat-name">Jogador 2</p>
+            <p class="seat-side">Pretas</p>
+          </div>
+          <strong id="count-2">12</strong>
+        </aside>
+      </div>
+
+      <p id="hint" class="hint">Clique numa peça branca e depois na casa de destino.</p>
+    </div>
+
+    <noscript class="noscript">Estas damas precisam de JavaScript para o tabuleiro.</noscript>
+  </body>
+</html>

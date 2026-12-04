@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sinuca 8-ball para dois jogadores: lisas, listradas e a bola 8."
+    />
+    <title>Sinuca — Jogos de velho</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">Jogos de velho</p>
+          <h1>Sinuca</h1>
+        </div>
+        <aside class="seat is-turn" id="seat-1">
+          <p class="seat-name">Jogador 1</p>
+          <p class="seat-side" id="group-1">A definir</p>
+          <strong id="count-1">7</strong>
+        </aside>
+        <p id="turn" class="turn" role="status">Vez do Jogador 1</p>
+        <aside class="seat" id="seat-2">
+          <p class="seat-name">Jogador 2</p>
+          <p class="seat-side" id="group-2">A definir</p>
+          <strong id="count-2">7</strong>
+        </aside>
+        <button type="button" id="restart" class="restart">Reiniciar Jogo</button>
+      </header>
+
+      <div class="play">
+        <div class="table">
+          <canvas id="table" width="1080" height="600" tabindex="0" aria-label="Mesa de sinuca">
+            Seu navegador não desenha a mesa.
+          </canvas>
+        </div>
+      </div>
+
+      <p id="hint" class="hint">
+        Arraste a partir da bola branca para mirar e escolher a força da tacada.
+      </p>
+    </div>
+
+    <noscript class="noscript">Esta sinuca precisa de JavaScript para a mesa.</noscript>
+  </body>
+</html>

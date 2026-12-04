@@ -1,0 +1,361 @@
+:root {
+  --bg: #100e0c;
+  --ink: #f4efe6;
+  --muted: #b7ab9c;
+  --line: rgba(244, 239, 230, 0.14);
+  --brass: #e0b56a;
+  --paper: #f3ead8;
+  --paper-alt: #e7dcc6;
+  --print: #1c1915;
+  --pencil: #2c4a7c;
+  --rule: #cbbda8;
+  --error: #c62828;
+  --same: rgba(44, 74, 124, 0.16);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(800px 420px at 8% -12%, rgba(224, 181, 106, 0.16), transparent 58%),
+    radial-gradient(640px 380px at 100% 120%, rgba(44, 74, 124, 0.18), transparent 55%),
+    var(--bg);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  min-height: 100dvh;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.6vh, 18px);
+  padding: clamp(10px, 2vw, 22px);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "brand clock tools";
+  align-items: end;
+  gap: 12px 20px;
+}
+
+.brand {
+  grid-area: brand;
+}
+
+.clock {
+  grid-area: clock;
+  justify-self: center;
+}
+
+.tools {
+  grid-area: tools;
+  justify-self: end;
+}
+
+.eyebrow,
+.clock-label {
+  margin: 0;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--brass);
+}
+
+h1 {
+  margin: 2px 0 0;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-weight: 560;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.clock {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+#timer {
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.04em;
+  color: var(--brass);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.levels {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(20, 17, 14, 0.55);
+}
+
+.level,
+.new-game,
+.pad button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.level {
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.92rem;
+  padding: 8px 14px;
+}
+
+.level.is-on {
+  background: var(--paper);
+  color: var(--print);
+}
+
+.new-game {
+  border-radius: 999px;
+  background: var(--brass);
+  color: #1c140b;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+}
+
+.new-game:hover {
+  background: #ebc27e;
+}
+
+.level:focus-visible,
+.new-game:focus-visible,
+.pad button:focus-visible,
+.cell:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.play {
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.board-wrap {
+  width: min(100%, calc(100dvh - 170px), 560px);
+  justify-self: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 18px;
+  background: #1c1915;
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(224, 181, 106, 0.18);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  min-width: 0;
+  min-height: 0;
+}
+
+.cell {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: var(--paper);
+  color: var(--print);
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: clamp(1.05rem, 3.6vmin, 1.85rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cell.alt {
+  background: var(--paper-alt);
+}
+
+.cell.given {
+  color: var(--print);
+}
+
+.cell.pencil {
+  color: var(--pencil);
+  font-weight: 500;
+}
+
+.cell.same {
+  box-shadow: inset 0 0 0 2px rgba(44, 74, 124, 0.45);
+  background: var(--same);
+}
+
+.cell.selected {
+  background: #f7e7b8;
+  box-shadow: inset 0 0 0 3px var(--brass);
+  z-index: 1;
+}
+
+.cell.error {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.cell.won {
+  background: #efe3c4;
+  color: #5c4318;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(48px, 64px));
+  gap: 8px;
+}
+
+.pad button {
+  border-radius: 14px;
+  min-height: 48px;
+  background: rgba(244, 239, 230, 0.08);
+  border: 1px solid var(--line);
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.pad button:hover {
+  background: rgba(224, 181, 106, 0.16);
+}
+
+.erase {
+  grid-column: 1 / -1;
+  font-family: "Segoe UI", system-ui, sans-serif !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.status.is-win {
+  color: var(--brass);
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: 1.15rem;
+}
+
+.noscript {
+  display: block;
+  padding: 24px;
+}
+
+@media (max-width: 760px) {
+  .top {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand clock"
+      "tools tools";
+  }
+
+  .clock {
+    justify-self: end;
+  }
+
+  .tools {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+
+  .play {
+    flex-direction: column;
+  }
+
+  .board-wrap {
+    width: min(100%, calc(100dvh - 250px), 520px);
+  }
+
+  .pad {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+
+  .erase {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  .level {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .new-game,
+  .pad button {
+    transition: none;
+  }
+}
